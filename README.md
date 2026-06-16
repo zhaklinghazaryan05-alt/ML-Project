@@ -12,7 +12,7 @@ information, using **Logistic Regression**.
 |---|---|
 | **Problem type** | Binary Classification |
 | **Target variable** | `Loan_Status` (`Y` = Approved, `N` = Not Approved) |
-| **Algorithm** | Logistic Regression (scikit-learn) |
+| **Algorithms** | Logistic Regression (default + class-balanced), Decision Tree, Random Forest (default + class-balanced), KNN — all compared head-to-head |
 | **Dataset file** | `loan_prediction.csv` |
 | **Notebook** | `loan_approval_prediction.ipynb` |
 
@@ -140,8 +140,9 @@ pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 | **4. Data Preprocessing** | Missing value handling (mode/median), feature engineering (`Total_Income`, `Loan_Income_Ratio`), outlier boxplots, encoding categorical variables, standardization |
 | **5. Visualizations** | 5 additional plots: target distribution, education vs. status, credit history vs. status, income distribution by status, property area vs. status — each with explanation |
 | **6. Model Training** | Defines `X`/`y`, 80/20 train-test split, trains Logistic Regression, prints coefficients and intercept, generates predictions |
-| **7. Evaluation** | Accuracy, Precision, Recall, Classification Report, and Confusion Matrix with interpretation |
-| **8. Conclusion** | Discusses model performance, key factors influencing loan approval, and the synthetic-target caveat |
+| **7. Evaluation** | Accuracy, Precision, Recall, Classification Report, and Confusion Matrix for Logistic Regression, with interpretation |
+| **8. Model Comparison** | Trains Decision Tree, Random Forest, class-weighted Logistic Regression/Random Forest, and KNN (with a k-selection plot) — all on the same split — and compares everything on Accuracy/Precision/Recall with bar charts, plus Random Forest feature importance |
+| **9. Conclusion** | Discusses model performance across all three models, key factors influencing loan approval, and the synthetic-target caveat |
 
 ---
 
@@ -163,9 +164,18 @@ pip install pandas numpy matplotlib seaborn scikit-learn jupyter
   alongside it.
 - Outliers in income/loan amount were kept and handled via standardization
   rather than removed.
-- Possible extensions: try `RandomForestClassifier` or
-  `GradientBoostingClassifier` for comparison, add `ROC-AUC`/`F1-score`,
-  or apply log-transformation to skewed income features.
+- **Model comparison is included**: Logistic Regression, Decision Tree,
+  Random Forest, and KNN are all trained and compared (Section 8), including
+  **class-weighted** versions of Logistic Regression and Random Forest to
+  address class imbalance, plus a k-selection plot for KNN and a feature
+  importance chart from Random Forest cross-checked against the Logistic
+  Regression coefficients.
+- **Note:** class weighting addresses class imbalance (making the model pay
+  attention to the minority class), not overfitting — overfitting is
+  controlled separately via `max_depth` on the tree-based models.
+- Further possible extensions: try `GradientBoostingClassifier` or `XGBoost`,
+  add `ROC-AUC`/`F1-score`, apply log-transformation to skewed income
+  features, or use cross-validation instead of a single train/test split.
 
 ---
 
